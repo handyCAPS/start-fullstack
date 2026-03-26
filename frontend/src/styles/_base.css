@@ -1,0 +1,28 @@
+body, html {
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Noto Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: normal;
+  font-style: normal;
+  font-variation-settings: "wdth" 100;
+  font-size: 100%;
+}
+
+:root {
+  --page-padding: 1rem;
+}
+
+.page {
+  padding: var(--page-padding);
+}
