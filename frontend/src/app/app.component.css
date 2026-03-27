@@ -1,0 +1,20 @@
+.outer-page {
+  background-color: var(--c-background);
+  color: var(--c-background-contrast);
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.page-nav {
+  background-color: #000;
+}
+
+.page-nav ul {
+  margin: 0;
+  padding: 0;
+}
+
+.page-nav ul li {
+  font-size: 1.1rem;
+  padding: 0.75em 0.5em;
+}

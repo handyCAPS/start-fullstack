@@ -1,0 +1,13 @@
+:root {
+  --dark-blue: #010d26;
+  --muted-blue: #022859;
+  --light-blue: #0455bf;
+  --azure-blue: #0487d9;
+  --baby-blue: #cee8f2;
+
+  --c-primary: var(--light-blue);
+  --c-secondary: var(--muted-blue);
+  --c-highlight: var(--azure-blue);
+  --c-background: var(--dark-blue);
+  --c-background-contrast: var(--baby-blue);
+}
