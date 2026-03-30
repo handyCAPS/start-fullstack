@@ -1,4 +1,9 @@
 <div class="page">
+
+  <section class="category-form">
+    <start-category-form></start-category-form>
+  </section>
+
   <section class="upload-section">
     <h2>Upload an image</h2>
     <input type="file" accept="image/*" (change)="onFileSelected($event)" />
@@ -19,18 +24,20 @@
             class="category-links"
             style="display: flex; gap: 0.618em; flex-wrap: wrap"
           >
-            @for (link of category.links; track $index) {
-              <a [href]="link.url" target="_blank">
-                <div class="category-link">
-                  <div class="link-image">
-                    <img
-                      [src]="link.imageUrl"
-                      alt=""
-                      style="width: 6em; aspect-ratio: 1/1"
-                    />
+            @if (category.links) {
+              @for (link of category.links; track $index) {
+                <a [href]="link.url" target="_blank">
+                  <div class="category-link">
+                    <div class="link-image">
+                      <img
+                        [src]="link.imageUrl"
+                        alt=""
+                        style="width: 6em; aspect-ratio: 1/1"
+                      />
+                    </div>
                   </div>
-                </div>
-              </a>
+                </a>
+              }
             }
           </div>
         </div>

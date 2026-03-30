@@ -1,6 +1,7 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { map, Observable } from 'rxjs';
+import { environment } from '../../environments/environment.development';
 
 export interface UploadImageResponse {
   path: string;
@@ -11,7 +12,7 @@ export interface UploadImageResponse {
   providedIn: 'root',
 })
 export class UploadService {
-  private readonly backendUrl = 'http://localhost:3000';
+  private readonly backendUrl = environment.apiBase;
 
   constructor(private readonly apiService: HttpClient) {}
 
@@ -45,7 +46,7 @@ export class UploadService {
           const { path } = result;
           return {
             path: path,
-            publicUrl: 'http://localhost:3000/' + path,
+            publicUrl: environment.apiBase + path,
           };
         }),
       );

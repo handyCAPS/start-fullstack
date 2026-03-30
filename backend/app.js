@@ -6,6 +6,7 @@ const multer = require('multer');
 const cors = require('cors');
 const { getDb, run, all, get } = require('./db/config');
 const { initializeDatabase } = require('./db/init');
+const { addCategory, getCategories } = require('./db/categories');
 
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
@@ -29,19 +30,23 @@ app.use(express.json({ limit: '25mb' })); // support JSON payloads with image ba
 app.use(cors());
 
 app.post('/upload-image', filestore.single('image'), (req, res) => {
-  console.log('file:', req.file);
-  console.log('body:', req.body);
   res.json({ path: req.file.filename });
 });
 
-app.listen(port, async () => {
-  console.log(`Example app listening nicely on port ${port}`);
+app.get('/categories', async (req, res) => {
+  const categories = await getCategories();
+  console.log('categories', categories);
+  res.json({ categories });
+});
 
-  // Initialize database on startup
-  try {
-    await initializeDatabase();
-    console.log('✓ Database ready for use');
-  } catch (error) {
-    console.error('Failed to initialize database:', error.message);
-  }
+app.post('/category/add', async (req, res) => {
+  console.log('req.body', req.body);
+  const result = await addCategory(req.body);
+  res.json({ success: true, insertId: 5 });
+});
+
+app.listen(port, () => {
+  // getCategories();
+  // addCategory({ name: 'Tv', order: 2 });
+  console.log(`Example app listening nicely on port ${port}`);
 });

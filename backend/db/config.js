@@ -21,61 +21,79 @@ function getDb() {
 }
 
 /**
- * Execute a SQL query with promise wrapper
+ * Execute an INSERT/UPDATE/DELETE query with prepared statements
  * @param {sqlite3.Database} db - Database connection
- * @param {string} sql - SQL query
+ * @param {string} sql - SQL query with ? placeholders
  * @param {Array} params - Query parameters
- * @returns {Promise<any>}
+ * @returns {Promise<{id: number, changes: number}>}
  */
 function run(db, sql, params = []) {
   return new Promise((resolve, reject) => {
-    db.run(sql, params, function (err) {
-      if (err) {
-        console.error('Database error:', err.message);
-        reject(err);
-      } else {
-        resolve({ id: this.lastID, changes: this.changes });
-      }
+    const stmt = db.prepare(sql);
+    stmt.run(params, function (err) {
+      stmt.finalize((finalizeErr) => {
+        if (err) {
+          console.error('Database error:', err.message);
+          reject(err);
+        } else if (finalizeErr) {
+          console.error('Statement finalize error:', finalizeErr.message);
+          reject(finalizeErr);
+        } else {
+          resolve({ id: this.lastID, changes: this.changes });
+        }
+      });
     });
   });
 }
 
 /**
- * Execute a SELECT query with promise wrapper
+ * Execute a SELECT query returning multiple rows with prepared statements
  * @param {sqlite3.Database} db - Database connection
- * @param {string} sql - SQL query
+ * @param {string} sql - SQL query with ? placeholders
  * @param {Array} params - Query parameters
  * @returns {Promise<Array>}
  */
 function all(db, sql, params = []) {
   return new Promise((resolve, reject) => {
-    db.all(sql, params, (err, rows) => {
-      if (err) {
-        console.error('Database error:', err.message);
-        reject(err);
-      } else {
-        resolve(rows || []);
-      }
+    const stmt = db.prepare(sql);
+    stmt.all(params, (err, rows) => {
+      stmt.finalize((finalizeErr) => {
+        if (err) {
+          console.error('Database error:', err.message);
+          reject(err);
+        } else if (finalizeErr) {
+          console.error('Statement finalize error:', finalizeErr.message);
+          reject(finalizeErr);
+        } else {
+          resolve(rows || []);
+        }
+      });
     });
   });
 }
 
 /**
- * Execute a SELECT query expecting a single row
+ * Execute a SELECT query returning a single row with prepared statements
  * @param {sqlite3.Database} db - Database connection
- * @param {string} sql - SQL query
+ * @param {string} sql - SQL query with ? placeholders
  * @param {Array} params - Query parameters
  * @returns {Promise<Object|undefined>}
  */
 function get(db, sql, params = []) {
   return new Promise((resolve, reject) => {
-    db.get(sql, params, (err, row) => {
-      if (err) {
-        console.error('Database error:', err.message);
-        reject(err);
-      } else {
-        resolve(row);
-      }
+    const stmt = db.prepare(sql);
+    stmt.get(params, (err, row) => {
+      stmt.finalize((finalizeErr) => {
+        if (err) {
+          console.error('Database error:', err.message);
+          reject(err);
+        } else if (finalizeErr) {
+          console.error('Statement finalize error:', finalizeErr.message);
+          reject(finalizeErr);
+        } else {
+          resolve(row);
+        }
+      });
     });
   });
 }

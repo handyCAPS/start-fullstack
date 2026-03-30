@@ -7,11 +7,12 @@ import {
 import { map, Observable } from 'rxjs';
 import { Category } from '../../../interfaces/category.interface';
 import { AsyncPipe } from '@angular/common';
+import { CategoryFormComponent } from '../category-form/category-form.component';
 
 @Component({
-  selector: 'app-home',
+  selector: 'start-home',
   standalone: true,
-  imports: [AsyncPipe],
+  imports: [AsyncPipe, CategoryFormComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',
 })

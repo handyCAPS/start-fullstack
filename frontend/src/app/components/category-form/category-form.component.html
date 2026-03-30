@@ -1,0 +1,34 @@
+<div class="category-form">
+  <form #catForm="ngForm">
+    <div class="form-group">
+      <label for="name">Naam</label>
+      <input
+        type="text"
+        name="name"
+        [ngModel]="category().name"
+        (ngModelChange)="updateField('name', $event)"
+      />
+    </div>
+    <div class="form-group">
+      <label for="order">Order</label>
+      <input
+        type="number"
+        [ngModel]="category().order"
+        (ngModelChange)="updateField('order', $event)"
+        name="order"
+      />
+    </div>
+    <div class="form-group">
+      <label for="catExclude">Exclude from bestof</label>
+      <input
+        type="checkbox"
+        [ngModel]="category().excludeFromBestof"
+        (ngModelChange)="updateField('excludeFromBestof', $event)"
+        name="catExclude"
+      />
+    </div>
+    <footer class="form-footer">
+      <button type="button" class="btn btn-secondary" (click)="saveCategory(catForm)">Save</button>
+    </footer>
+  </form>
+</div>

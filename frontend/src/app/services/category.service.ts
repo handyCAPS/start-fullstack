@@ -1,8 +1,10 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable, tap } from 'rxjs';
+import { BehaviorSubject, map, Observable, tap } from 'rxjs';
 import { Category } from '../../interfaces/category.interface';
 import MockCategories from '../../../mock-data/mock-categories';
-import { UploadService } from './upload.service';
+import { UploadImageResponse, UploadService } from './upload.service';
+import { HttpClient } from '@angular/common/http';
+import { environment } from '../../environments/environment.development';
 
 @Injectable({
   providedIn: 'root',
@@ -12,21 +14,47 @@ export class CategoryService {
     null,
   );
 
-  constructor(private readonly uploadService: UploadService) {}
+  constructor(
+    private readonly uploadService: UploadService,
+    private readonly api: HttpClient,
+  ) {}
 
   public getCategories(): Observable<Category[] | null> {
     if (this.CategorySubject.getValue() === null) {
-      console.log('MockCategories', MockCategories);
-      this.CategorySubject.next(MockCategories);
+      this.api
+        .get<{ categories: Category[] }>(environment.apiBase + '/categories')
+        .subscribe(({ categories }) => {
+          console.log('categories', categories);
+          this.CategorySubject.next(categories);
+        });
     }
 
     return this.CategorySubject.asObservable();
   }
 
+  public addCategory(category: Category): Observable<boolean> {
+    return this.api
+      .post<{ success: boolean; insertId: number }>(
+        environment.apiBase + '/category/add',
+        category,
+      )
+      .pipe(
+        map(({ success, insertId }) => {
+          if (success) {
+            const oldCats = this.CategorySubject.getValue() ?? [];
+            const newValues = [...oldCats, { ...category, id: insertId }];
+            newValues.sort((catA, catB) => catA.order - catB.order);
+            this.CategorySubject.next(newValues);
+          }
+          return success;
+        }),
+      );
+  }
+
   public addImage(
     image: File,
     linkId?: string,
-  ): Observable<{ path: string; publicUrl: string }> {
+  ): Observable<UploadImageResponse> {
     return this.uploadService.uploadImage(image).pipe(
       tap(({ path, publicUrl }) => {
         const currentCats = this.CategorySubject.getValue();

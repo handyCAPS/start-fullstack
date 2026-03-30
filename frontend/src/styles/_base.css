@@ -26,3 +26,15 @@ body {
 .page {
   padding: var(--page-padding);
 }
+
+.btn {
+  padding: 0.5em 0.75em;
+  border: none;
+  outline: none;
+  color: var(--background-contrast);
+  background-color: var(--c-primary);
+}
+
+.btn-secondary {
+  background-color: var(--c-secondary);
+}
