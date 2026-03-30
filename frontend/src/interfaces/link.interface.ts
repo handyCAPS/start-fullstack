@@ -5,7 +5,7 @@ export interface Link {
   text: string;
   url: string;
   order: number;
-  category: Category;
+  categoryId: Category['id'];
   visits: number;
   imageUrl?: string;
   description?: string;

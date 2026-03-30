@@ -1,3 +1,40 @@
 <div class="page">
-  <p>home works well!</p>
+  <section class="upload-section">
+    <h2>Upload an image</h2>
+    <input type="file" accept="image/*" (change)="onFileSelected($event)" />
+
+    @if (uploadError) {
+      <div class="upload-error" role="alert">
+        <p>Error: {{ uploadError }}</p>
+      </div>
+    }
+  </section>
+
+  <div class="categories">
+    @if (categories$ | async; as categories) {
+      @for (category of categories; track $index) {
+        <div class="category">
+          <h2 class="category-title">{{ category.name }}</h2>
+          <div
+            class="category-links"
+            style="display: flex; gap: 0.618em; flex-wrap: wrap"
+          >
+            @for (link of category.links; track $index) {
+              <a [href]="link.url" target="_blank">
+                <div class="category-link">
+                  <div class="link-image">
+                    <img
+                      [src]="link.imageUrl"
+                      alt=""
+                      style="width: 6em; aspect-ratio: 1/1"
+                    />
+                  </div>
+                </div>
+              </a>
+            }
+          </div>
+        </div>
+      }
+    }
+  </div>
 </div>
